@@ -1,0 +1,26 @@
+{
+  "name": "divar-back-app",
+  "version": "1.0.0",
+  "description": "a full backend exercise for a shopping website",
+  "main": "index.js",
+  "scripts": {
+    "start": "nodemon node app.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hosein-tehrani/divar-back-app.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/hosein-tehrani/divar-back-app/issues"
+  },
+  "homepage": "https://github.com/hosein-tehrani/divar-back-app#readme",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.2",
+    "swagger-jsdoc": "^6.3.0",
+    "swagger-ui-express": "^5.0.1"
+  }
+}
