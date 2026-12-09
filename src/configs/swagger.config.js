@@ -13,6 +13,6 @@ const swaggerConfig = (app) => {
     apis: [process.cwd() + "/src/modules/**/*.swagger.js"],
   });
   const swagger = swaggerUI.setup(swaggerDocument, {});
-  app.use("/", swaggerUI.serve, swagger);
+  app.use("/swagger", swaggerUI.serve, swagger);
 };
 module.exports = swaggerConfig;

@@ -11,8 +11,8 @@ async function main() {
   app.use(express.json());
   app.use(express.urlencoded({ extended: true }));
   require("./src/configs/mongoose.config");
-  swaggerConfig(app);
   app.use(appRouter);
+  swaggerConfig(app);
   notFoundHandler(app)
   allExceptionHandler(app);
   app.listen(port, () => {

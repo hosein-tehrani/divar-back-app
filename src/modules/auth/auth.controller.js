@@ -10,10 +10,12 @@ class AuthController {
   async sendOtp(req, res, next) {
     try {
       const { mobile } = req.body;
+      console.log(req);
+
       await this.#service.sendOtp(mobile);
-      return {
+      return res.status(200).json({
         message: authMessages.sendOtpSuccessfully,
-      };
+      });
     } catch (error) {
       next(error);
     }
