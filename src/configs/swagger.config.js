@@ -3,13 +3,14 @@ const swaggerUI = require("swagger-ui-express");
 const swaggerConfig = (app) => {
   const swaggerDocument = swaggerJsDoc({
     definition: {
+      openapi: "3.0.1",
       info: {
         title: "divar",
         description: "divar backend express app",
         version: "1.0.0",
       },
     },
-    apis: [],
+    apis: [process.cwd() + "/src/modules/**/*.swagger.js"],
   });
   const swagger = swaggerUI.setup(swaggerDocument, {});
   app.use("/", swaggerUI.serve, swagger);

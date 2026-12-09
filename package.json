@@ -17,8 +17,10 @@
   },
   "homepage": "https://github.com/hosein-tehrani/divar-back-app#readme",
   "dependencies": {
+    "auto-bind": "^3.0.0",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
+    "http-errors": "^2.0.1",
     "mongoose": "^9.13.2",
     "swagger-jsdoc": "^6.3.0",
     "swagger-ui-express": "^5.0.1"
