@@ -10,7 +10,6 @@ class AuthController {
   async sendOtp(req, res, next) {
     try {
       const { mobile } = req.body;
-      console.log(req);
 
       await this.#service.sendOtp(mobile);
       return res.status(200).json({
@@ -22,6 +21,18 @@ class AuthController {
   }
   async checkOtp(req, res, next) {
     try {
+      const { mobile, code } = req.body;
+
+      const jwt = await this.#service.checkOtp(mobile, code);
+      return res
+        .cookie("access-token", jwt, {
+          httpOnly: true,
+          secure: process.env.NOD_ENV === "production",
+        })
+        .status(200)
+        .json({
+          message: authMessages.loginSuccessfully,
+        });
     } catch (error) {
       next(error);
     }

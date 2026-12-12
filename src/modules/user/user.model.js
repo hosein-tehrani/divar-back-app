@@ -8,6 +8,7 @@ const UserSchema = new mongoose.Schema(
     fullName: { type: String, required: false },
     mobile: { type: String, required: true, unique: true },
     otp: { type: otpSchema },
+    jwt: { type: String },
     verifiedMobile: { type: Boolean, required: true, default: false },
   },
   {
