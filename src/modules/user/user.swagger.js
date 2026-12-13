@@ -7,14 +7,6 @@
 
 /**
  * @swagger
- * components:
- *  schemas:
- *      whoami:
- *          type: object
- *
- */
-/**
- * @swagger
  *
  * /user/whoami:
  *  get:
