@@ -1,3 +1,4 @@
+const cookieConstants = require("../../common/constants/cookie.enum");
 const { authMessages } = require("./auth.messages");
 const authService = require("./auth.service");
 const autoBind = require("auto-bind");
@@ -25,7 +26,7 @@ class AuthController {
 
       const jwt = await this.#service.checkOtp(mobile, code);
       return res
-        .cookie("access_token", jwt, {
+        .cookie(cookieConstants.accessToken, jwt, {
           httpOnly: true,
           secure: process.env.NOD_ENV === "production",
         })
@@ -33,6 +34,15 @@ class AuthController {
         .json({
           message: authMessages.loginSuccessfully,
         });
+    } catch (error) {
+      next(error);
+    }
+  }
+  async logout(req, res, next) {
+    try {
+      return res.clearCookie(cookieConstants.accessToken).status(200).json({
+        message: authMessages.logoutSuccessfully,
+      });
     } catch (error) {
       next(error);
     }

@@ -70,3 +70,16 @@
  *          200:
  *              description: success
  */
+
+/**
+ * @swagger
+ *
+ * /auth/logout:
+ *  get:
+ *      summary: logout and clear access token
+ *      tags:
+ *          -   Auth
+ *      responses:
+ *          200:
+ *              description: success
+ */
