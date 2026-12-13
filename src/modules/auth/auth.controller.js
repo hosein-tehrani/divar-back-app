@@ -25,7 +25,7 @@ class AuthController {
 
       const jwt = await this.#service.checkOtp(mobile, code);
       return res
-        .cookie("access-token", jwt, {
+        .cookie("access_token", jwt, {
           httpOnly: true,
           secure: process.env.NOD_ENV === "production",
         })
