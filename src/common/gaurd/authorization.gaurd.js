@@ -2,10 +2,11 @@ const createHttpError = require("http-errors");
 const jwt = require("jsonwebtoken");
 const AuthorizationMessages = require("../messages/auth.message");
 const userModel = require("../../modules/user/user.model");
+const cookieConstants = require("../constants/cookie.enum");
 require("dotenv").config();
 const authorization = async (req, res, next) => {
   try {
-    const token = req?.cookies?.access_token;
+    const token = req?.cookies[cookieConstants.accessToken];
     if (!token)
       throw new createHttpError.Unauthorized(AuthorizationMessages.Login);
     const data = jwt.verify(token, process.env.JWT_SECRET_KEY);
