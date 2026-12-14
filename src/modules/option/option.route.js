@@ -6,6 +6,7 @@ router.post("/", optionController.create);
 router.get("/", optionController.find);
 router.get("/:id", optionController.findById);
 router.get("/by-category/:categoryId", optionController.findByCategory);
+router.get("/by-category-slug/:slug", optionController.findByCategorySlug);
 
 module.exports = {
   OptionRouter: router,

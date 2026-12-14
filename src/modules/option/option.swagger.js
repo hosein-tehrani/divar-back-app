@@ -30,7 +30,7 @@
  *                      -   boolean
  *              guide:
  *                  type: string
- *              enum:
+ *              list:
  *                  type: array
  *                  items:
  *                      type: string
@@ -97,6 +97,22 @@
  *      parameters: 
  *          -   in: path
  *              name: categoryId
+ *              type: string
+ *      responses:
+ *          200:
+ *              description: success
+ */
+/**
+ * @swagger
+ *
+ * /option/by-category-slug/{slug}:
+ *  get:
+ *      summary: get all options of a category by slug
+ *      tags:
+ *          -   Option
+ *      parameters: 
+ *          -   in: path
+ *              name: slug
  *              type: string
  *      responses:
  *          200:
