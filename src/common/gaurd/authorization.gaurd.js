@@ -6,7 +6,10 @@ const cookieConstants = require("../constants/cookie.enum");
 require("dotenv").config();
 const authorization = async (req, res, next) => {
   try {
-    const token = req?.cookies[cookieConstants.accessToken];
+    const token =
+      req?.cookies[cookieConstants.accessToken] ??
+      req.headers?.authorization?.split(" ")[1];
+    console.log({ token });
     if (!token)
       throw new createHttpError.Unauthorized(AuthorizationMessages.Login);
     const data = jwt.verify(token, process.env.JWT_SECRET_KEY);

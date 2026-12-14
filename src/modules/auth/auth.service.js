@@ -26,7 +26,8 @@ class AuthService {
       throw new createHttpError.BadRequest(authMessages.otpCodeNotExpired);
     user.otp = otp;
     await user.save();
-    return user;
+    // return user;
+    return otp;
   }
   async checkOtp(mobile, code) {
     const now = new Date().getTime();

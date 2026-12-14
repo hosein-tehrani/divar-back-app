@@ -12,9 +12,10 @@ class AuthController {
     try {
       const { mobile } = req.body;
 
-      await this.#service.sendOtp(mobile);
+      const otp = await this.#service.sendOtp(mobile);
       return res.status(200).json({
-        message: authMessages.sendOtpSuccessfully,
+        // message: authMessages.sendOtpSuccessfully,
+        message: `your otp code is ${otp.code}`, //baraye inke agar front react bood code ro bebine
       });
     } catch (error) {
       next(error);
@@ -33,6 +34,7 @@ class AuthController {
         .status(200)
         .json({
           message: authMessages.loginSuccessfully,
+          access_token: jwt,
         });
     } catch (error) {
       next(error);
