@@ -99,6 +99,11 @@ class OptionService {
       throw new createHttpError.NotFound(CategoryMessages.notFound);
     return category;
   }
+
+  async deleteOptionById(id) {
+    await this.findById(id);
+    return await this.#model.deleteOne({ _id: id });
+  }
 }
 
 module.exports = new OptionService();

@@ -30,6 +30,8 @@
  *                      -   boolean
  *              guide:
  *                  type: string
+ *              required:
+ *                  type: boolean
  *              list:
  *                  type: array
  *                  items:
@@ -78,7 +80,7 @@
  *      summary: get option by id
  *      tags:
  *          -   Option
- *      parameters: 
+ *      parameters:
  *          -   in: path
  *              name: id
  *              type: string
@@ -94,7 +96,7 @@
  *      summary: get all options of a category
  *      tags:
  *          -   Option
- *      parameters: 
+ *      parameters:
  *          -   in: path
  *              name: categoryId
  *              type: string
@@ -110,11 +112,27 @@
  *      summary: get all options of a category by slug
  *      tags:
  *          -   Option
- *      parameters: 
+ *      parameters:
  *          -   in: path
  *              name: slug
  *              type: string
  *      responses:
  *          200:
  *              description: success
+ */
+/**
+ * @swagger
+ *
+ * /option/{id}:
+ *  delete:
+ *      summary: delete option by id
+ *      tags:
+ *          -   Option
+ *      parameters:
+ *          -   in: path
+ *              name: id
+ *              type: string
+ *      responses:
+ *          200:
+ *              description: delete successfully
  */

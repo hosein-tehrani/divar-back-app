@@ -9,6 +9,7 @@ const optionSchema = new Schema({
     enum: ["number", "string", "array", "boolean"],
     required: true,
   },
+  required: {type: Boolean,required: false, default: false},
   list: { type: Array, required: false, default: [] },
   category: { type: Types.ObjectId, ref: "Category", required: true },
 });

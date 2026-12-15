@@ -61,6 +61,17 @@ class OptionController {
       next(error);
     }
   }
+  async deleteOptionById(req, res, next) {
+    try {
+      const { id } = req.params;
+      await this.#service.deleteOptionById(id);
+      res.status(201).json({
+        message: OptionMessages.optionDeleted
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
 }
 
 module.exports = new OptionController();
