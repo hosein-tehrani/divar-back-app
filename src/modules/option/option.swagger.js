@@ -38,6 +38,30 @@
  *                      type: string
  *              category:
  *                  type: string
+ *      updateOption:
+ *          type: object
+ *          properties:
+ *              title:
+ *                  type: string
+ *              key:
+ *                  type: string
+ *              type:
+ *                  type: string
+ *                  enum:
+ *                      -   number
+ *                      -   string
+ *                      -   array
+ *                      -   boolean
+ *              guide:
+ *                  type: string
+ *              required:
+ *                  type: boolean
+ *              list:
+ *                  type: array
+ *                  items:
+ *                      type: string
+ *              category:
+ *                  type: string
  *
  */
 /**
@@ -59,6 +83,30 @@
  *      responses:
  *          201:
  *              description: created
+ */
+/**
+ * @swagger
+ *
+ * /option/{id}:
+ *  put:
+ *      summary: update option
+ *      tags:
+ *          -   Option
+ *      parameters:
+ *          -   in: path
+ *              name: id
+ *              type: string
+ *      requestBody:
+ *          content:
+ *              application/x-www-form-urlencoded:
+ *                  schema:
+ *                      $ref: '#/components/schemas/updateOption'
+ *              application/json:
+ *                  schema:
+ *                      $ref: '#/components/schemas/updateOption'
+ *      responses:
+ *          200:
+ *              description: updated
  */
 /**
  * @swagger

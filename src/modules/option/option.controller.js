@@ -27,6 +27,26 @@ class OptionController {
       next(error);
     }
   }
+  async update(req, res, next) {
+    try {
+      const { title, key, guide, type, list, category, required } = req.body;
+      const { id } = req.params;
+      await this.#service.updateOption(id,{
+        title,
+        key,
+        guide,
+        type,
+        list,
+        category,
+        required,
+      });
+      res.status(200).json({
+        message: OptionMessages.OptionUpdated,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
   async find(req, res, next) {
     try {
       const options = await this.#service.find();

@@ -6,6 +6,7 @@ const createHttpError = require("http-errors");
 const { isTrue } = require("../../common/utils/functions");
 const { isFalse } = require("../../common/utils/functions");
 const categoryService = require("../category/category.service");
+const { isValidObjectId } = require("mongoose");
 
 class OptionService {
   #model;
@@ -19,6 +20,7 @@ class OptionService {
     const category = await this.#categoryService.checkExistById(
       optionDto.category,
     );
+    optionDto.category = category._id;
     optionDto.key = slugify(optionDto.key, {
       trim: true,
       lower: true,
@@ -34,6 +36,45 @@ class OptionService {
     if (isFalse(optionDto.required)) optionDto.required = false;
     const option = await this.#model.create(optionDto);
     return option;
+  }
+  async updateOption(id, optionDto) {
+    const existOption = await this.checkExistById(id);
+    if (optionDto.category && isValidObjectId(optionDto.category)) {
+      const category = await this.#categoryService.checkExistById(
+        optionDto.category,
+      );
+      category
+        ? (optionDto.category = category._id)
+        : delete optionDto.category;
+    } else {
+      delete optionDto.category;
+    }
+    if (optionDto.key) {
+      optionDto.key = slugify(optionDto.key, {
+        trim: true,
+        lower: true,
+        replacement: "_",
+      });
+      let categoryId = existOption.category;
+      if (optionDto.category) categoryId = optionDto.category;
+      await this.checkExistInCategory(optionDto.key, categoryId);
+    }
+    if (optionDto.list !== undefined) {
+      if (typeof optionDto.list === "string") {
+        optionDto.list = optionDto.list ? optionDto.list.split(",") : [];
+      } else if (!Array.isArray(optionDto?.list)) {
+        delete optionDto.list;
+      }
+    }
+    if (optionDto?.required && isTrue(optionDto.required))
+      optionDto.required = true;
+    else if (optionDto?.required && isFalse(optionDto.required))
+      optionDto.required = false;
+    else delete optionDto.required;
+    console.log("optionDto:", optionDto);
+    console.log("list:", optionDto.list);
+    console.log("isArray:", Array.isArray(optionDto.list));
+    return await this.#model.updateOne({ _id: id }, { $set: optionDto });
   }
   async find() {
     const options = this.#model
@@ -96,9 +137,14 @@ class OptionService {
       throw new createHttpError.Conflict(OptionMessages.alreadyExistInCategory);
     return null;
   }
+  async checkExistById(id) {
+    const option = await this.#model.findById(id);
+    if (!option) throw new createHttpError.NotFound(OptionMessages.notFound);
+    return option;
+  }
 
   async deleteOptionById(id) {
-    await this.findById(id);
+    await this.checkExistById(id);
     return await this.#model.deleteOne({ _id: id });
   }
 }
