@@ -6,10 +6,12 @@ const notFoundHandler = require("./src/common/not-found.handler");
 const allExceptionHandler = require("./src/common/all-exceptions");
 const cookieParser = require("cookie-parser");
 const cors = require("cors");
+const expressEjsLayouts = require("express-ejs-layouts");
 dotenv.config();
 async function main() {
   const port = process.env.PORT;
   const app = express();
+  //app configs
   app.use(
     cors({
       origin: "http://localhost:5173",
@@ -17,13 +19,22 @@ async function main() {
       credentials: true,
     }),
   );
+  app.use(express.static("public"));
+  app.use(expressEjsLayouts);
+  app.set("view engine", "ejs");
+  app.set("layout", "./layouts/panel/main.ejs");
   app.use(express.json());
   app.use(express.urlencoded({ extended: true }));
   app.use(cookieParser(process.env.COOKIE_SECRET_KEY));
+  //mongoose config
   require("./src/configs/mongoose.config");
-  app.use(appRouter);
+
+  //swagger setup
   swaggerConfig(app);
-  notFoundHandler(app)
+  // routes
+  app.use(appRouter);
+  //error handlers
+  notFoundHandler(app);
   allExceptionHandler(app);
   app.listen(port, () => {
     console.log(`server: http://localhost:${port}`);
