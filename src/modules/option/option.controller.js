@@ -10,7 +10,7 @@ class OptionController {
   }
   async create(req, res, next) {
     try {
-      const { title, key, guide, type, list, category } = req.body;
+      const { title, key, guide, type, list, category, required } = req.body;
       await this.#service.createOption({
         title,
         key,
@@ -18,6 +18,7 @@ class OptionController {
         type,
         list,
         category,
+        required,
       });
       res.status(201).json({
         message: OptionMessages.OptionCreated,
@@ -66,7 +67,7 @@ class OptionController {
       const { id } = req.params;
       await this.#service.deleteOptionById(id);
       res.status(201).json({
-        message: OptionMessages.optionDeleted
+        message: OptionMessages.optionDeleted,
       });
     } catch (error) {
       next(error);

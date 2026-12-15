@@ -1,21 +1,24 @@
 const autoBind = require("auto-bind");
 const slugify = require("slugify");
 const optionModel = require("./option.model");
-const categoryModel = require("../category/category.model");
 const OptionMessages = require("./option.message");
-const CategoryMessages = require("../category/category.message");
 const createHttpError = require("http-errors");
+const { isTrue } = require("../../common/utils/functions");
+const { isFalse } = require("../../common/utils/functions");
+const categoryService = require("../category/category.service");
 
 class OptionService {
   #model;
-  #categoryModel;
+  #categoryService;
   constructor() {
     autoBind(this);
     this.#model = optionModel;
-    this.#categoryModel = categoryModel;
+    this.#categoryService = categoryService;
   }
   async createOption(optionDto) {
-    const category = await this.checkCategoryExistById(optionDto.category);
+    const category = await this.#categoryService.checkExistById(
+      optionDto.category,
+    );
     optionDto.key = slugify(optionDto.key, {
       trim: true,
       lower: true,
@@ -27,6 +30,8 @@ class OptionService {
     } else if (!Array.isArray(optionDto?.list)) {
       optionDto.list = [];
     }
+    if (isTrue(optionDto.required)) optionDto.required = true;
+    if (isFalse(optionDto.required)) optionDto.required = false;
     const option = await this.#model.create(optionDto);
     return option;
   }
@@ -44,7 +49,7 @@ class OptionService {
     return option;
   }
   async findByCategoryId(category) {
-    await this.checkCategoryExistById(category);
+    await this.#categoryService.checkExistById(category);
     const options = await this.#model
       .find({ category }, { __v: 0 })
       .populate({ path: "category", select: { name: 1, slug: 1 } });
@@ -90,14 +95,6 @@ class OptionService {
     if (option)
       throw new createHttpError.Conflict(OptionMessages.alreadyExistInCategory);
     return null;
-  }
-  async checkCategoryExistById(id) {
-    const category = await this.#categoryModel.findById(id);
-    console.log({ id, category });
-
-    if (!category)
-      throw new createHttpError.NotFound(CategoryMessages.notFound);
-    return category;
   }
 
   async deleteOptionById(id) {
