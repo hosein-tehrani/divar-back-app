@@ -57,3 +57,20 @@
  *          200:
  *              description: success
  */
+
+/**
+ * @swagger
+ *
+ * /category/{id}:
+ *  delete:
+ *      summary: delete a category by all its options by id
+ *      tags:
+ *          -   Category
+ *      parameters:
+ *          -   in: path
+ *              name: id
+ *              type: string
+ *      responses:
+ *          200:
+ *              description: delete successfully
+ */

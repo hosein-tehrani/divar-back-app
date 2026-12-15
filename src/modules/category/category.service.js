@@ -4,12 +4,15 @@ const categoryModel = require("./category.model");
 const createHttpError = require("http-errors");
 const CategoryMessages = require("./category.message");
 const { isValidObjectId, Types } = require("mongoose");
+const optionModel = require("../option/option.model");
 
 class CategoryService {
   #model;
+  #optionModel;
   constructor() {
     autoBind(this);
     this.#model = categoryModel;
+    this.#optionModel = optionModel;
   }
   async createCat(payload) {
     if (payload?.parent && isValidObjectId(payload.parent)) {
@@ -35,6 +38,12 @@ class CategoryService {
   async find() {
     const categories = await this.#model.find({ parent: { $exists: false } });
     return categories;
+  }
+  async remove(id) {
+    await this.checkExistById(id);
+    await this.#optionModel.deleteMany({ category: id });
+    await this.#model.deleteOne({ _id: id });
+    return true;
   }
   async checkExistById(id) {
     const category = await this.#model.findById(id);
