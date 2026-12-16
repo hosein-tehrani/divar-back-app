@@ -8,7 +8,15 @@ appRouter.use("/auth", AuthRouter);
 appRouter.use("/user", userRouter);
 appRouter.use("/category", categoryRouter);
 appRouter.use("/option", OptionRouter);
-appRouter.use("/", (req, res) => {
-  res.render("./pages/index.ejs");
+appRouter.get("/", (req, res) => {
+  res.locals.layout = "./layouts/website/main.ejs";
+  res.render("./pages/home/index.ejs");
+});
+appRouter.get("/panel", (req, res) => {
+  res.render("./pages/panel/dashboard.ejs");
+});
+appRouter.get("/auth/login", (req, res) => {
+  res.locals.layout = "./layouts/auth/main.ejs";
+  res.render("./pages/auth/login.ejs");
 });
 module.exports = appRouter;
