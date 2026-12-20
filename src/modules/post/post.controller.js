@@ -28,7 +28,6 @@ class PostController {
           $match: match,
         },
       ]);
-      console.log({ options });
 
       res.render("./pages/panel/create-post.ejs", {
         categories,
@@ -40,9 +39,10 @@ class PostController {
     }
   }
   async create(req, res, next) {
+    return
     try {
-      const { name, icon, parent, slug } = req.body;
-      await this.#service.createCat({ name, icon, parent, slug });
+      const { post_title: title, description, images } = req.body;
+      await this.#service.create({ name, icon, parent, slug });
       return res.status(201).json({
         message: postMessages.postCreated,
       });
