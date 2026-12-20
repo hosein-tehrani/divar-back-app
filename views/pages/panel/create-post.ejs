@@ -1,17 +1,71 @@
 <div class="col-lg-12 d-flex align-items-stretch">
   <div class="card w-100">
     <div class="p-3">
-      <ul>
-        <li>
-          <a
-            href="/select-category"
-            class="w-100 p-3 d-block bg-light text-dark">
-            <span
-              class="ti ti-users nav-small-cap-icon fs-4"></span>
-            <span>عنوان</span>
-          </a>
-        </li>
-      </ul>
+      <%if(slug){%>
+        <a href="/post/create" class="btn btn-danger">بازگشت به همه‌ی دسته بندی‌ها</a>
+        <%}%>
     </div>
+    
+    <div class="p-3">
+      <%if(!options || options.length == 0){%>
+        <%if(categories && categories.length > 0) {%>
+        <ul>
+          <%categories.forEach(category => {%>
+            <li>
+              <a
+              href="/post/create?slug=<%=category.slug%>"
+              class="w-100 p-3 d-block bg-light text-dark">
+              <span
+              class="ti ti-<%=category.icon%> nav-small-cap-icon fs-4"></span>
+              <span><%=category.name%></span>
+            </a>
+          </li>
+          <%})%>
+        </ul>
+        <%}%>
+      <%} else {%>
+        <form action="/post/create" method="post" enctype="multipart/form-data">
+          <div>
+            <label for="images"> بارگذاری تصاویر</label>
+            <div class="p-2">
+              <input type="file" name="images" id="images" multiple class="form-control">
+            </div>
+          </div>
+          <div>
+            <div class="p-2">
+              <label for="post-title"> عنوان آگهی <span class="text-danger">*</span> </label>
+              <input type="text" name="post-title" id="post-title" class="form-control">
+            </div>
+          </div>
+          <div>
+            <div class="p-2">
+              <label for="description"> توضیحات</label>
+              <textarea name="description" id="description" class="form-control"></textarea>
+            </div>
+          </div>
+              <%options.forEach(option => {%>
+                <div class="py-2">
+                  <label for="<%=option.key%>"><%=option.title%> <span class="text-danger"><%=option.required ? "*" : ""%></span> </label>
+                  <%if(option.type == "array") {%>
+                    <div class="p-2">
+                      <select name="<%=option.key%>" id="<%=option.key%>" class="form-select">
+                        <option value=null>--</option>
+                        <%option.list.forEach(item => {%>
+                          <option value="<%=item%>"><%=item%></option>
+                          <%})%>
+                        </select>
+                      </div>
+                  <%} else {%>
+                    <div class="p-2">
+                      <input type="text" name="<%=option.key%>" id="<%=option.key%>" placeholder="<%=option.guide%>" class="form-control">
+                    </div>
+                  <%}%>
+                </div>
+              <%})%>
+              <button type="submit">ثبت آگهی</button>
+          </form>
+        <%}%>
+    </div>
+
   </div>
   </div>

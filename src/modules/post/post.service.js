@@ -4,12 +4,16 @@ const postModel = require("./post.model");
 const createHttpError = require("http-errors");
 const PostMessages = require("./post.message");
 const { isValidObjectId, Types } = require("mongoose");
+const optionModel = require("../option/option.model");
+const optionService = require("../option/option.service");
 
 class PostService {
   #model;
+  #optionService;
   constructor() {
     autoBind(this);
     this.#model = postModel;
+    this.#optionService = optionService;
   }
   async createCat(payload) {
     if (payload?.parent && isValidObjectId(payload.parent)) {
@@ -36,8 +40,9 @@ class PostService {
     const categories = await this.#model.find({ parent: { $exists: false } });
     return categories;
   }
-  async remove(id) {
-
+  async getCategoryOptions(id) {
+    const options = this.#optionService.findByCategoryId(id)
+    return options
   }
   async checkExistById(id) {
     const post = await this.#model.findById(id);
