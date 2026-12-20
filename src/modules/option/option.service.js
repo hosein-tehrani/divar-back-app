@@ -71,9 +71,6 @@ class OptionService {
     else if (optionDto?.required && isFalse(optionDto.required))
       optionDto.required = false;
     else delete optionDto.required;
-    console.log("optionDto:", optionDto);
-    console.log("list:", optionDto.list);
-    console.log("isArray:", Array.isArray(optionDto.list));
     return await this.#model.updateOne({ _id: id }, { $set: optionDto });
   }
   async find() {

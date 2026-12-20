@@ -17,7 +17,6 @@ class AuthService {
       expiresIn: now + 1000 * 60 * 2,
     };
     const user = await this.#model.findOne({ mobile });
-    console.log({ user });
     if (!user) {
       const newUser = await this.#model.create({ mobile, otp });
       return newUser;
