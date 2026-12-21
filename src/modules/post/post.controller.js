@@ -3,6 +3,9 @@ const postService = require("./post.service");
 const postMessages = require("./post.message");
 const categoryModel = require("./../category/category.model");
 const categoryService = require("./../category/category.service");
+const provinces = require("../../common/data/provinces.json");
+const cities = require("../../common/data/cities.json");
+const { Types } = require("mongoose");
 class PostController {
   #service;
   #categoryModel;
@@ -18,8 +21,9 @@ class PostController {
       let { slug } = req.query;
       let options;
       let match = { parent: null };
+      let category = {};
       if (slug) {
-        const category = await this.#categoryService.checkExistBySlug(slug);
+        category = await this.#categoryService.checkExistBySlug(slug);
         match = { parent: category._id };
         options = await this.#service.getCategoryOptions(category._id);
       }
@@ -28,21 +32,63 @@ class PostController {
           $match: match,
         },
       ]);
+      console.log(category._id);
 
       res.render("./pages/panel/create-post.ejs", {
         categories,
         slug,
         options,
+        provinces,
+        cities,
+        category: category._id,
       });
     } catch (error) {
       next(error);
     }
   }
   async create(req, res, next) {
-    return
     try {
-      const { post_title: title, description, images } = req.body;
-      await this.#service.create({ name, icon, parent, slug });
+      const {
+        post_title: title,
+        images,
+        description: content,
+        lat,
+        lng,
+        province,
+        city,
+        category,
+      } = req.body;
+      console.log({
+        title,
+        images,
+        content,
+        lat,
+        lng,
+        province,
+        city,
+        category,
+      });
+      delete req.body["description"];
+      delete req.body["lat"];
+      delete req.body["lng"];
+      delete req.body["post_title"];
+      delete req.body["images"];
+      delete req.body["province"];
+      delete req.body["city"];
+      delete req.body["category"];
+      const options = req.body;
+      console.log({ options });
+
+      await this.#service.create({
+        title,
+        images: [],
+        content,
+        lat,
+        lng,
+        options,
+        cordinates: [lat, lng],
+        category: new Types.ObjectId(category),
+      });
       return res.status(201).json({
         message: postMessages.postCreated,
       });

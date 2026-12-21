@@ -24,13 +24,52 @@
         </ul>
         <%}%>
       <%} else {%>
-        <form action="/post/create" method="post" enctype="multipart/form-data">
+        <form action="/post/create" method="post" enctype="multipart/form-data; charset=utf-8">
           <div>
             <label for="images">انتخاب آدرس</label>
             <div class="p-2">
               <input type="hidden" name="lat" id="lat" class="form-control">
+              <input type="hidden" value="<%=category%>" name="category" id="category" class="form-control">
               <input type="hidden" name="lng" id="lng" class="form-control">
               <div id="map-element" class="w-100" style="height: 300px;"></div>
+            </div>
+          </div>
+          <div class="row p-2">
+            <div class="col-md-6 mb-3">
+              <label for="province" class="form-label">
+                استان<span class="text-danger">*</span>
+              </label>
+
+              <select
+                name="province"
+                id="province"
+                class="form-select"
+                required
+              >
+                <option value="">انتخاب استان</option>
+
+                <% provinces.forEach(province => { %>
+                  <option value="<%= province.name %>">
+                    <%= province.name %>
+                  </option>
+                <% }) %>
+              </select>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label for="city" class="form-label">
+                شهر<span class="text-danger">*</span>
+              </label>
+
+              <select
+                name="city"
+                id="city"
+                class="form-select"
+                disabled
+                required
+              >
+                <option value="">ابتدا استان را انتخاب کنید</option>
+              </select>
             </div>
           </div>
           <div>
@@ -56,7 +95,7 @@
                   <label for="<%=option.key%>"><%=option.title%> <span class="text-danger"><%=option.required ? "*" : ""%></span> </label>
                   <%if(option.type == "array") {%>
                     <div class="p-2">
-                      <select name="<%=option.key%>" id="<%=option.key%>" class="form-select">
+                      <select name="<%=option.title%>" id="<%=option.key%>" class="form-select">
                         <option value=null>--</option>
                         <%option.list.forEach(item => {%>
                           <option value="<%=item%>"><%=item%></option>
@@ -65,15 +104,54 @@
                       </div>
                   <%} else {%>
                     <div class="p-2">
-                      <input type="text" name="<%=option.key%>" id="<%=option.key%>" placeholder="<%=option.guide%>" class="form-control">
+                      <input type="text" name="<%=option.title%>" id="<%=option.key%>" placeholder="<%=option.guide%>" class="form-control">
                     </div>
                   <%}%>
                 </div>
               <%})%>
               <button type="submit" class="btn btn-danger">ثبت آگهی</button>
           </form>
+    <script>
+      const provinces = <%-JSON.stringify(provinces)%>;
+    const cities = <%-JSON.stringify(cities)%>;
+
+      const provinceSelect = document.getElementById("province");
+      const citySelect = document.getElementById("city");
+
+      provinceSelect.addEventListener("change", function () {
+        const selectedProvince = provinces.find(
+          province => province.name === this.value
+        );
+
+        citySelect.innerHTML = "";
+
+        if (!selectedProvince) {
+          citySelect.disabled = true;
+          citySelect.innerHTML =
+            '<option value="">ابتدا استان را انتخاب کنید</option>';
+          return;
+        }
+
+        const provinceCities = cities.filter(
+          city => city.province_id === selectedProvince.id
+        );
+
+        citySelect.disabled = false;
+
+        citySelect.innerHTML =
+          '<option value="">انتخاب شهر</option>';
+
+        provinceCities.forEach(city => {
+          const option = document.createElement("option");
+
+          option.value = city.name;
+          option.textContent = city.name;
+
+          citySelect.appendChild(option);
+        });
+      });
+    </script>
         <%}%>
     </div>
-
   </div>
   </div>

@@ -6,10 +6,10 @@ const postSchema = new Schema(
     content: { type: String, required: true },
     images: { type: [String], required: false, default: [] },
     category: { type: Types.ObjectId, ref: "Category", required: true },
-    province: { type: String, required: true },
-    city: { type: String, required: true },
-    district: { type: String, required: true },
+    province: { type: String, required: false },
+    city: { type: String, required: false },
     cordinates: { type: [Number], required: true },
+    options: {type: Object, default: {}}
   },
   {
     timestamps: true,
