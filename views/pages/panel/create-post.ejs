@@ -26,6 +26,14 @@
       <%} else {%>
         <form action="/post/create" method="post" enctype="multipart/form-data">
           <div>
+            <label for="images">انتخاب آدرس</label>
+            <div class="p-2">
+              <input type="hidden" name="lat" id="lat" class="form-control">
+              <input type="hidden" name="lng" id="lng" class="form-control">
+              <div id="map-element" class="w-100" style="height: 300px;"></div>
+            </div>
+          </div>
+          <div>
             <label for="images"> بارگذاری تصاویر</label>
             <div class="p-2">
               <input type="file" name="images" id="images" multiple class="form-control">
@@ -33,8 +41,8 @@
           </div>
           <div>
             <div class="p-2">
-              <label for="post-title"> عنوان آگهی <span class="text-danger">*</span> </label>
-              <input type="text" name="post-title" id="post-title" class="form-control">
+              <label for="post_title"> عنوان آگهی <span class="text-danger">*</span> </label>
+              <input type="text" name="post_title" id="post_title" class="form-control">
             </div>
           </div>
           <div>
