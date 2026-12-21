@@ -57,7 +57,38 @@
  *          200:
  *              description: success
  */
-
+/**
+ * @swagger
+ *
+ * /category/{id}:
+ *  get:
+ *      summary: get Category by id
+ *      tags:
+ *          -   Category
+ *      parameters:
+ *          -   in: path
+ *              name: id
+ *              type: string
+ *      responses:
+ *          200:
+ *              description: success
+ */
+/**
+ * @swagger
+ *
+ * /category/findBySlug/{slug}:
+ *  get:
+ *      summary: get Category by slug
+ *      tags:
+ *          -   Category
+ *      parameters:
+ *          -   in: path
+ *              name: slug
+ *              type: string
+ *      responses:
+ *          200:
+ *              description: success
+ */
 /**
  * @swagger
  *

@@ -53,8 +53,6 @@ class CategoryService {
   }
   async checkExistBySlug(slug) {
     const category = await this.#model.findOne({ slug });
-    console.log({ category });
-
     if (!category)
       throw new createHttpError.NotFound(CategoryMessages.notFound);
     return category;

@@ -21,10 +21,10 @@ class CategoryController {
   }
   async remove(req, res, next) {
     try {
-      const {id} = req.params
+      const { id } = req.params;
       await this.#service.remove(id);
       return res.status(200).json({
-        message: CategoryMessages.removed
+        message: CategoryMessages.removed,
       });
     } catch (error) {
       next(error);
@@ -34,6 +34,26 @@ class CategoryController {
     try {
       const categories = await this.#service.find();
       return res.status(200).json(categories);
+    } catch (error) {
+      next(error);
+    }
+  }
+  async findById(req, res, next) {
+    try {
+      const { id } = req.params;
+      console.log({ id });
+
+      const category = await this.#service.checkExistById(id);
+      return res.status(200).json(category);
+    } catch (error) {
+      next(error);
+    }
+  }
+  async findBySlug(req, res, next) {
+    try {
+      const { slug } = req.params;
+      const category = await this.#service.checkExistBySlug(slug);
+      return res.status(200).json(category);
     } catch (error) {
       next(error);
     }
