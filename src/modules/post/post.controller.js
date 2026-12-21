@@ -32,7 +32,6 @@ class PostController {
           $match: match,
         },
       ]);
-      console.log(category._id);
 
       res.render("./pages/panel/create-post.ejs", {
         categories,
@@ -48,9 +47,11 @@ class PostController {
   }
   async create(req, res, next) {
     try {
+      console.log(req.files);
+
+      const images = req.files?.map((img) => img?.path?.slice(7));
       const {
         post_title: title,
-        images,
         description: content,
         lat,
         lng,
@@ -58,35 +59,26 @@ class PostController {
         city,
         category,
       } = req.body;
-      console.log({
+      delete req.body["description"];
+      delete req.body["lat"];
+      delete req.body["lng"];
+      delete req.body["post_title"];
+      delete req.body["province"];
+      delete req.body["city"];
+      delete req.body["images"];
+      delete req.body["category"];
+      const options = req.body;
+
+      await this.#service.create({
         title,
         images,
         content,
         lat,
         lng,
-        province,
-        city,
-        category,
-      });
-      delete req.body["description"];
-      delete req.body["lat"];
-      delete req.body["lng"];
-      delete req.body["post_title"];
-      delete req.body["images"];
-      delete req.body["province"];
-      delete req.body["city"];
-      delete req.body["category"];
-      const options = req.body;
-      console.log({ options });
-
-      await this.#service.create({
-        title,
-        images: [],
-        content,
-        lat,
-        lng,
         options,
         cordinates: [lat, lng],
+        province,
+        city,
         category: new Types.ObjectId(category),
       });
       return res.status(201).json({

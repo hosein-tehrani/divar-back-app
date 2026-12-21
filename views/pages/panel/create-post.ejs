@@ -24,7 +24,7 @@
         </ul>
         <%}%>
       <%} else {%>
-        <form action="/post/create" method="post" enctype="multipart/form-data; charset=utf-8">
+        <form action="/post/create" method="post" accept-charset="UTF-8" enctype="multipart/form-data; charset=utf-8">
           <div>
             <label for="images">انتخاب آدرس</label>
             <div class="p-2">
@@ -109,7 +109,7 @@
                   <%}%>
                 </div>
               <%})%>
-              <button type="submit" class="btn btn-danger">ثبت آگهی</button>
+              <button type="submit" formenctype="multipart/form-data" class="btn btn-danger">ثبت آگهی</button>
           </form>
     <script>
       const provinces = <%-JSON.stringify(provinces)%>;
