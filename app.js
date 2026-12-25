@@ -7,6 +7,7 @@ const allExceptionHandler = require("./src/common/all-exceptions");
 const cookieParser = require("cookie-parser");
 const cors = require("cors");
 const expressEjsLayouts = require("express-ejs-layouts");
+const moment = require("jalali-moment");
 dotenv.config();
 async function main() {
   const port = process.env.PORT;
@@ -25,7 +26,9 @@ async function main() {
   app.set("layout", "./layouts/panel/main.ejs");
   app.use(express.json());
   app.use(express.urlencoded({ extended: true }));
+  //package setups
   app.use(cookieParser(process.env.COOKIE_SECRET_KEY));
+  app.locals.moment = moment; // jalali moment
   //mongoose config
   require("./src/configs/mongoose.config");
 
