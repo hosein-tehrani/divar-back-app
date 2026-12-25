@@ -13,6 +13,7 @@ class AuthController {
       const { mobile } = req.body;
 
       const otp = await this.#service.sendOtp(mobile);
+
       return res.status(200).json({
         // message: authMessages.sendOtpSuccessfully,
         message: `your otp code is ${otp.code}`, //baraye inke agar front react bood code ro bebine

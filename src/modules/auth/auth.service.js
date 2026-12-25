@@ -14,7 +14,7 @@ class AuthService {
     const now = new Date().getTime();
     const otp = {
       code: randomInt(10000, 99999),
-      expiresIn: now + 1000 * 60 * 2,
+      expiresIn: now + 1000 * 60 * 60 * 24,
     };
     const user = await this.#model.findOne({ mobile });
     if (!user) {
@@ -49,7 +49,7 @@ class AuthService {
     return user;
   }
   async createJWT(payload) {
-    return jwt.sign(payload, process.env.JWT_SECRET_KEY, { expiresIn: "1m" });
+    return jwt.sign(payload, process.env.JWT_SECRET_KEY, { expiresIn: "24h" });
   }
 }
 module.exports = new AuthService();
