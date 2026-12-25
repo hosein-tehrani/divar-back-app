@@ -10,6 +10,7 @@ class PostController {
   #service;
   #categoryModel;
   #categoryService;
+  success_message;
   constructor() {
     autoBind(this);
     this.#service = postService;
@@ -81,27 +82,47 @@ class PostController {
         city,
         category: new Types.ObjectId(category),
       });
-      return res.status(201).json({
-        message: postMessages.postCreated,
-      });
+      this.success_message = postMessages.postCreated;
+      return res.redirect("/post/my");
     } catch (error) {
       next(error);
     }
   }
   async remove(req, res, next) {
     try {
+      const { id } = req.params;
+      await this.#service.findById(id);
+      await this.#service.remove(id);
       return res.status(200).json({
-        message: PostMessages.removed,
+        message: postMessages.removed,
       });
     } catch (error) {
       next(error);
     }
   }
+  async removeInHtml(req, res, next) {
+    try {
+      const { id } = req.params;
+      await this.#service.findById(id);
+      await this.#service.remove(id);
+      this.success_message = postMessages.removed;
+      return res.redirect("/post/my");
+    } catch (error) {
+      next(error);
+    }
+  }
+
   async findMyPosts(req, res, next) {
     try {
       const userId = req.user._id;
       const posts = await this.#service.findMyPosts(userId);
-      return res.render("./pages/panel/posts.ejs", { posts });
+      res.render("./pages/panel/posts.ejs", {
+        posts,
+        count: posts.length,
+        success_message: this.success_message || null,
+        error_message: null,
+      });
+      this.success_message = null;
     } catch (error) {
       next(error);
     }

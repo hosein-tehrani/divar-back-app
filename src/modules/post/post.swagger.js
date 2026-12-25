@@ -48,9 +48,9 @@
 /**
  * @swagger
  *
- * /post:
+ * /post/my:
  *  get:
- *      summary: get all categories
+ *      summary: get all of users posts
  *      tags:
  *          -   Post
  *      responses:

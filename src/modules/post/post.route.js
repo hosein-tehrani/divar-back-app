@@ -7,7 +7,8 @@ router.post("/create",authorization, upload.array("images", 10), postController.
 router.get("/create",authorization, postController.createPostForm);
 router.get("/my",authorization, postController.findMyPosts);
 // router.get("/", postController.find);
-router.delete("/:id", postController.remove);
+router.delete("/:id",authorization, postController.remove);
+router.get("/delete/:id",authorization, postController.removeInHtml);
 
 module.exports = {
   postRouter: router,

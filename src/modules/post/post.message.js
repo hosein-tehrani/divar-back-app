@@ -4,6 +4,7 @@ const postMessages = Object.freeze({
   alreadyExistBySlug: "a post by this slug already exists",
   removed: "post deleted successfully",
   invalidRequest: "your request is invalid",
+  notFound: "post not found",
 });
 
 module.exports = postMessages;

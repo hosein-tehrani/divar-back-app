@@ -22,9 +22,18 @@ class PostService {
     }
     throw new createHttpError.BadRequest(postMessages.invalidRequest);
   }
+  async findById(id) {
+    const option = await this.#model.findById(id)
+    if (!option) throw new createHttpError.NotFound(postMessages.notFound);
+    return option;
+  }
   async getCategoryOptions(id) {
     const options = this.#optionService.findByCategoryId(id);
     return options;
+  }
+  async remove(id) {
+    const result = await this.#model.deleteOne({ _id: id });
+    return result;
   }
 }
 module.exports = new PostService();
