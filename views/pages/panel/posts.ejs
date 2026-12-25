@@ -1,0 +1,60 @@
+<div class="row">
+  <div class="col-lg-12 d-flex align-items-stretch">
+    <div class="card w-100">
+      <div class="card-body p-4">
+        <div class="row">
+            <div class="col-lg-6">
+                <h5 class="card-title fw-semibold mb-4">آگهی‌های من</h5>
+            </div>
+            <div class="col-lg-6" style="text-align: left;">
+                <a href="/post/create" class="btn btn-info" style="text-align: left;">ثبت آگهی جدید</a>
+            </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table text-nowrap mb-0 align-middle">
+            <thead class="text-dark fs-4">
+              <tr>
+                <th class="border-bottom-0">
+                  <h6 class="fw-semibold mb-0">شناسه</h6>
+                </th>
+                <th class="border-bottom-0">
+                  <h6 class="fw-semibold mb-0">عنوان</h6>
+                </th>
+                <th class="border-bottom-0">
+                  <h6 class="fw-semibold mb-0">توضیحات</h6>
+                </th>
+                <th class="border-bottom-0">
+                  <h6 class="fw-semibold mb-0">تاریخ انتشار</h6>
+                </th>
+                <th class="border-bottom-0">
+                  <h6 class="fw-semibold mb-0">حذف</h6>
+                </th>
+
+              </tr>
+            </thead>
+            <tbody>
+                <%if(posts && posts.length){%>
+                    <%posts.map((post,index)=> {%>
+                    <tr>
+                        <td><%=index+1%></td>
+                        <td><%=post.title%></td>
+                        <td><%=post.content%></td>
+                        <td><%=moment(post.createdAt).locale("fa").format("jDD jMMMM jYYYY hh:mm")%></td>
+                        <td>
+                            <a href="" class="btn btn-danger">حذف</a>
+                        </td>
+                    </tr>
+                    <%})%>
+                <%} else {%>
+                    <tr>
+                        <td colspan="5"><div class="text-center alert alert-warning">هنوز آگهی ثبت نکردید</div></td>
+                    </tr>
+                    
+                <%}%>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

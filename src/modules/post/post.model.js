@@ -1,7 +1,8 @@
-const { Schema, model, Types } = require("mongoose");
+const { Schema, model, Types, SchemaTypes } = require("mongoose");
 
 const postSchema = new Schema(
   {
+    userId: { type: SchemaTypes.ObjectId, required: true },
     title: { type: String, required: true },
     content: { type: String, required: true },
     images: { type: [String], required: false, default: [] },
@@ -9,7 +10,7 @@ const postSchema = new Schema(
     province: { type: String, required: false },
     city: { type: String, required: false },
     cordinates: { type: [Number], required: true },
-    options: {type: Object, default: {}}
+    options: { type: Object, default: {} },
   },
   {
     timestamps: true,

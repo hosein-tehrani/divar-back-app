@@ -47,8 +47,7 @@ class PostController {
   }
   async create(req, res, next) {
     try {
-      console.log(req.files);
-
+      const userId = req.user._id;
       const images = req.files?.map((img) => img?.path?.slice(7));
       const {
         post_title: title,
@@ -70,6 +69,7 @@ class PostController {
       const options = req.body;
 
       await this.#service.create({
+        userId,
         title,
         images,
         content,
@@ -97,8 +97,11 @@ class PostController {
       next(error);
     }
   }
-  async find(req, res, next) {
+  async findMyPosts(req, res, next) {
     try {
+      const userId = req.user._id;
+      const posts = await this.#service.findMyPosts(userId);
+      return res.render("./pages/panel/posts.ejs", { posts });
     } catch (error) {
       next(error);
     }
