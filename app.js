@@ -8,6 +8,7 @@ const cookieParser = require("cookie-parser");
 const cors = require("cors");
 const expressEjsLayouts = require("express-ejs-layouts");
 const moment = require("jalali-moment");
+const methodOverride = require("method-override");
 dotenv.config();
 async function main() {
   const port = process.env.PORT;
@@ -22,6 +23,7 @@ async function main() {
   );
   app.use(express.static("public"));
   app.use(expressEjsLayouts);
+  app.use(methodOverride("_method"));
   app.set("view engine", "ejs");
   app.set("layout", "./layouts/panel/main.ejs");
   app.use(express.json());
