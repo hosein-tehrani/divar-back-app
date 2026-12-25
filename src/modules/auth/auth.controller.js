@@ -29,6 +29,7 @@ class AuthController {
       const jwt = await this.#service.checkOtp(mobile, code);
       return res
         .cookie(cookieConstants.accessToken, jwt, {
+          maxAge: 1000 * 60 * 60 * 24,
           httpOnly: true,
           secure: process.env.NOD_ENV === "production",
         })
