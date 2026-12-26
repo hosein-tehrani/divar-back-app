@@ -1,4 +1,5 @@
 const dotenv = require("dotenv");
+const path = require("path");
 const express = require("express");
 const swaggerConfig = require("./src/configs/swagger.config");
 const appRouter = require("./src/routes");
@@ -22,6 +23,10 @@ async function main() {
     }),
   );
   app.use(express.static("public"));
+  app.use(
+    "/vendor/sweetalert2",
+    express.static(path.join(__dirname, "node_modules/sweetalert2/dist")),
+  );
   app.use(expressEjsLayouts);
   app.use(methodOverride("_method"));
   app.set("view engine", "ejs");

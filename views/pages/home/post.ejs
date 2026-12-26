@@ -1,0 +1,97 @@
+<div class="container">
+  <div class="post">
+    <nav></nav>
+    <div class="post-content">
+      <div class="post-title">
+        <div class="post-title-h1"><%=post.title%></div>
+        <div class="post-title-location"><%=post.province%></div>
+      </div>
+      <div class="post-action">
+        <button id="call-detail" class="post-button-action button">اطلاعات تماس</button>
+        <button class="post-button-chat button">چت</button>
+
+        <img class="post-bookmark" src="/home/img/bookmark.svg" alt="" />
+        <img src="/home/img/share.svg" class="post-share" alt="" />
+      </div>
+      <div class="post-list">
+          <div class="post-row">
+            <div class="post-landing-mobile">
+              <p>مشخصات کامل</p>
+            </div>
+          </div>
+        <hr />
+        <% if (post.options && Object.keys(post.options).length > 0) { %>
+            <% for (const [key, value] of Object.entries(post.options)) { %>
+                <hr />
+                <div class="post-list-item post-row">
+                <div class="post-list-title"><%= key %></div>
+                <div class="post-list-detail"><%= value %></div>
+                </div>
+            <% } %>
+        <% } %>
+      </div>
+      <div class="post-description">
+        <h2 class="post-description-title">توضیحات</h2>
+        <div class="post-description-detail">
+          <p><%=post.content%></p>
+        </div>
+      </div>
+    </div>
+    <div class="post-image">
+      <div class="post-thumbnail m-2">
+        <%if(post.images && post.images.length){%>
+            <img src="/<%=post.images[0]%>" alt="<%=post.title%>" class="post-thumbnail" />
+        <%}%>
+      </div>
+      <div class="post-note">
+        <div class="post-note-input">
+          <textarea
+            name="note"
+            id="note"
+            placeholder="یادداشت شما..."
+          ></textarea>
+        </div>
+        <p>
+          یادداشت تنها برای شما قابل دیدن است و پس از حذف آگهی، پاک خواهد شد.
+        </p>
+      </div>
+      <div>
+        <a href="#" class="post-privacy-link">
+          <div class="post-privacy post-row">
+            <img src="/home/img/message.svg" alt="" />
+            <p>راهنمایی خرید امن</p>
+          </div>
+        </a>
+      </div>
+      <div>
+        <a href="#" class="post-privacy-link">
+          <div class="post-privacy post-row">
+            <img src="/home/img/message.svg" alt="" />
+            <p>ثبت تخلف و مشکل آگهی</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+  <footer></footer>
+</div>
+
+<script>
+  const callBtn = document.getElementById("call-detail");
+
+  callBtn?.addEventListener("click", async () => {
+
+    const result = await Swal.fire({
+      title: "<%=post.userMobile%>",
+      icon: "call",
+      showCancelButton: true,
+      confirmButtonText: "تماس",
+    });
+
+    if (result.isConfirmed) {
+        console.log(`tel:<%=post.userMobile%>`);
+        
+      window.location.href = `tel:<%=post.userMobile%>`;
+    }
+  });
+</script>

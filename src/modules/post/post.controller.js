@@ -127,5 +127,19 @@ class PostController {
       next(error);
     }
   }
+  async showDetailedPost(req, res, next) {
+    try {
+      const { id } = req.params;
+      const post = await this.#service.findById(id);
+      console.log({ post });
+
+      res.locals.layout = "./layouts/website/main.ejs";
+      res.render("./pages/home/post.ejs", {
+        post,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
 }
 module.exports = new PostController();

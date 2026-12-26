@@ -9,6 +9,7 @@ router.get("/my",authorization, postController.findMyPosts);
 // router.get("/", postController.find);
 router.delete("/:id",authorization, postController.remove);
 router.get("/delete/:id",authorization, postController.removeInHtml);
+router.get("/:id", postController.showDetailedPost);
 
 module.exports = {
   postRouter: router,

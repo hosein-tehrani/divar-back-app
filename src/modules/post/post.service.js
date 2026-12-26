@@ -1,7 +1,7 @@
 const autoBind = require("auto-bind");
 const postModel = require("./post.model");
 const optionService = require("../option/option.service");
-const { isValidObjectId } = require("mongoose");
+const { isValidObjectId, Types } = require("mongoose");
 const createHttpError = require("http-errors");
 const postMessages = require("./post.message");
 
@@ -23,9 +23,35 @@ class PostService {
     throw new createHttpError.BadRequest(postMessages.invalidRequest);
   }
   async findById(id) {
-    const option = await this.#model.findById(id)
-    if (!option) throw new createHttpError.NotFound(postMessages.notFound);
-    return option;
+    const [post] = await this.#model.aggregate([
+      { $match: { _id: new Types.ObjectId(id) } },
+      {
+        $lookup: {
+          from: "users",
+          localField: "userId",
+          foreignField: "_id",
+          as: "user",
+        },
+      },
+      {
+        $unwind: {
+          path: "$user",
+          preserveNullAndEmptyArrays: true,
+        },
+      },
+      {
+        $addFields: {
+          userMobile: "$user.mobile",
+        },
+      },
+      {
+        $project: {
+          user: 0,
+        },
+      },
+    ]);
+    if (!post) throw new createHttpError.NotFound(postMessages.notFound);
+    return post;
   }
   async getCategoryOptions(id) {
     const options = this.#optionService.findByCategoryId(id);
