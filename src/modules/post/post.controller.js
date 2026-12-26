@@ -141,5 +141,17 @@ class PostController {
       next(error);
     }
   }
+  async allPosts(req, res, next) {
+    try {
+      const posts = await this.#service.getAll();
+
+      res.locals.layout = "./layouts/website/main.ejs";
+      res.render("./pages/home/index.ejs", {
+        posts,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
 }
 module.exports = new PostController();

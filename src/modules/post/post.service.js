@@ -57,6 +57,10 @@ class PostService {
     const options = this.#optionService.findByCategoryId(id);
     return options;
   }
+  async getAll(option) {
+    const posts = this.#model.find({});
+    return posts;
+  }
   async remove(id) {
     const result = await this.#model.deleteOne({ _id: id });
     return result;
