@@ -143,7 +143,8 @@ class PostController {
   }
   async allPosts(req, res, next) {
     try {
-      const posts = await this.#service.getAll();
+      const query = req.query
+      const posts = await this.#service.getAll(query);
 
       res.locals.layout = "./layouts/website/main.ejs";
       res.render("./pages/home/index.ejs", {
